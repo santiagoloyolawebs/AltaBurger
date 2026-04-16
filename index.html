@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Burger | Street Food Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">ALTABURGER</a>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-basket"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="reveal-text">EL SABOR QUE <br><span class="highlight">MANDA</span></h1>
+            <p>Las hamburguesas con más actitud que vas a probar hoy.</p>
+            <button class="cta-pulse" onclick="scrollToMenu()">PEDIR AHORA <i class="fas fa-fire"></i></button>
+        </div>
+        <div class="custom-shape-divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.32,37.5,54.12,15.75,107.89,33.1,163.47,37.5,75.1,5.95,148.24-12.78,219.05-37.5,61.16-21.35,121.28-46.12,187.16-43.37L1200,34.13V0Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <div id="menu-anchor"></div>
+    
+    <nav id="category-nav" class="sticky-nav"></nav>
+
+    <main id="menu-container" class="container"></main>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>ALTABURGER</h2>
+                <p>El punto de encuentro para los verdaderos amantes de las burgers.</p>
+            </div>
+            <div class="footer-info">
+                <h3 style="color: var(--primary); margin-bottom: 15px; font-family: 'Bebas Neue', cursive; letter-spacing: 1px;">NUESTROS HORARIOS</h3>
+                <p><i class="fas fa-sun"></i> <b>Mediodía:</b> Martes a Viernes de 12:00 a 14:30 hs</p>
+                <p><i class="fas fa-moon"></i> <b>Noche (Mar a Jue):</b> 20:00 a 00:00 hs</p>
+                <p><i class="fas fa-moon"></i> <b>Noche (Vie y Sáb):</b> 20:00 a 00:30 hs</p>
+                <p style="color: #e74c3c; margin-top: 10px;"><i class="fas fa-door-closed"></i> <b>Domingos y Lunes:</b> CERRADO</p>
+                <div class="social-icons" style="margin-top: 20px;">
+                    <a href="https://instagram.com/altaburger.sc" target="_blank"><i class="fab fa-instagram"></i> @altaburger.sc</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>TU PEDIDO</h2>
+            <button onclick="toggleCart()" class="close-btn">&times;</button>
+        </div>
+        
+        <div id="cart-items" class="cart-items">
+            <p class="empty-cart">El carrito está vacío :(</p>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-form">
+                <select id="delivery-method">
+                    <option value="Para retirar">Take Away (Retiro por local)</option>
+                    <option value="Envío a domicilio">Delivery (Envío a domicilio)</option>
+                </select>
+
+                <span id="delivery-warning" class="info-text hidden"><i class="fas fa-motorcycle"></i> Consultá el alcance de nuestras zonas de envío.</span>
+
+                <input type="text" id="delivery-address" class="cart-input hidden" placeholder="Ingresá tu calle y altura...">
+                <span id="address-error" class="error-text hidden"><i class="fas fa-exclamation-circle"></i> Ingresá tu dirección</span>
+
+                <select id="payment-method">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Transferencia">Transferencia</option>
+                </select>
+            </div>
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="total-price">$0</span>
+            </div>
+            <button onclick="sendOrder()" class="btn-send">PEDIR POR WHATSAPP <i class="fab fa-whatsapp"></i></button>
+        </div>
+    </div>
+
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+    <div id="toast-container"></div>
+    <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>
